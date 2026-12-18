@@ -1,0 +1,28 @@
+<details class="set" id="set"><summary>Pengaturan AI gratis (isi sekali, tersimpan di perangkatmu)</summary>
+<div class="ctl" style="margin-top:14px">
+<p class="st">Kunci API hanya disimpan di browser ini (localStorage) dan dikirim langsung ke penyedianya. Tidak ada key yang tertanam di kode. Isi minimal satu penyedia; yang lain menjadi cadangan otomatis kalau kuota habis.</p>
+<label>Gemini API key (boleh lebih dari satu, satu per baris; dirotasi otomatis saat kuota habis)<textarea id="gk" data-ls rows="3" spellcheck="false" autocomplete="off" placeholder="AIza...&#10;AIza..."></textarea></label>
+<div class="row"><label>OpenRouter API key (cadangan)<input type="password" id="ork" data-ls autocomplete="off" placeholder="sk-or-..."></label><label>Model OpenRouter<select id="orm" data-ls><option value="openrouter/free">openrouter/free</option></select></label></div>
+<div class="row"><label>Groq API key (cadangan cepat)<input type="password" id="grk" data-ls autocomplete="off" placeholder="gsk_..."></label><label>Model Groq<select id="grm" data-ls><option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile</option></select></label></div>
+<div class="chkrow"><label class="chk"><input type="checkbox" id="use_g" data-lsc> Pakai Gemini</label><label class="chk"><input type="checkbox" id="use_or" data-lsc> Pakai OpenRouter</label><label class="chk"><input type="checkbox" id="use_gr" data-lsc> Pakai Groq</label></div>
+<details><summary>Dipakai beberapa orang? Pakai server bersama</summary>
+<p class="st">Pemilik menyiapkan server (lihat berkas server-worker.js), lalu temannya cukup membuka link undangan tanpa membuat key. Kuota gratis dipakai bersama.</p>
+<label>Alamat server bersama<input type="text" id="px" data-ls placeholder="https://nama.akunmu.workers.dev"></label>
+<label>Kode akses<input type="password" id="pc" data-ls autocomplete="off" placeholder="kode dari pemilik server"></label>
+<button class="btn alt" id="inv" type="button">Salin link undangan</button>
+</details>
+<div class="row"><label>Kualitas model Gemini<select id="mq" data-ls><option value="hemat">Hemat kuota (Flash-Lite)</option><option value="seimbang" selected>Seimbang (Flash)</option><option value="kuat">Kuat (Pro, jika tersedia)</option></select></label><label class="chk" style="align-self:end"><input type="checkbox" id="cache" data-lsc> Simpan hasil episode di cache lokal</label></div>
+<div class="row"><button class="btn" id="gs" type="button">Simpan dan cek koneksi</button><button class="btn alt" id="kreset" type="button">Reset cooldown key</button></div>
+<div class="st" id="gst" role="status"></div>
+<div class="st" id="usg"></div>
+<div class="row"><label>Model teks Gemini<select id="gt" data-ls></select></label><label>Model suara Gemini<select id="gv" data-ls></select></label></div>
+<div class="row"><label>Sumber suara<select id="vp" data-ls><option value="gemini">Gemini (gratis)</option><option value="eleven">ElevenLabs (key sendiri)</option><option value="none">Tanpa suara</option></select></label>
+<label>Karakter suara Gemini<select id="vv" data-ls><option>Kore</option><option>Puck</option><option>Zephyr</option><option>Charon</option><option>Aoede</option><option>Leda</option><option>Fenrir</option><option>Orus</option></select></label></div>
+<div class="row"><label>API key ElevenLabs (opsional)<input type="password" id="ek" data-ls autocomplete="off"></label><label>Voice ID ElevenLabs<input type="text" id="ei" data-ls placeholder="21m00Tcm4TlvDq8ikWAM"></label></div>
+<div class="row"><label>Mesin transkrip video<select id="tre" data-ls><option value="auto">Otomatis</option><option value="gemini">Gemini</option><option value="whisper">Whisper di browser</option></select></label>
+<label>Ukuran Whisper<select id="wm" data-ls><option value="tiny">tiny (cepat, cocok HP)</option><option value="base">base (lebih akurat)</option></select></label></div>
+<label>Nama channel atau @username (tampil di template)<input type="text" id="hd" data-ls placeholder="@usernamemu"></label>
+<button class="btn alt" id="dg" type="button">Cek kesiapan (tes browser, tiap key, penyedia, dan suara)</button>
+<ul class="dg" id="dgo" aria-live="polite"></ul>
+<p class="st">Catatan: link YouTube, transkrip dari audio, dan suara hanya memakai Gemini. Penyedia cadangan (OpenRouter, Groq) dipakai untuk menulis episode, scene, dan momen.</p>
+</div></details>

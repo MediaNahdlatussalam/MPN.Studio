@@ -1,0 +1,42 @@
+
+/* ===== Tiga contoh episode offline: preview dan export tetap bisa dites saat semua kuota API habis ===== */
+const EL=o=>({skin:"#f1c27d",hair:"#1b1b1b",hairStyle:"pendek",shirt:"#3b82f6",pants:"#374151",accessory:"none",build:"normal",...o});
+const ES=(cs,place,time,focus,say,hl,o)=>({dur:6,camera_shot:cs,visual_focus:focus,setting:{place,time,weather:"cerah"},say,hl,...o});
+const SAMPLES=[
+ {name:"Telepon Tengah Malam (retro blocky, misteri)",data:{episode:{title:"Telepon Tengah Malam",logline:"Rani menerima telepon aneh dari nomornya sendiri.",part:1,channel:"@misteri.mpn",mood:"misteri",visual_preset:"retro-blocky-surreal",palette:{bg:"#1d1a45",primary:"#3b5bdb",secondary:"#e8590c",accent:"#ffd43b",ink:"#0b0a1a"},
+  characters:[{id:"rani",name:"Rani",role:"tokoh utama",look:EL({skin:"#e8b98a",hairStyle:"panjang",shirt:"#7c3aed",pants:"#1e293b"})},{id:"rt",name:"Pak RT",role:"penjaga kompleks",look:EL({hairStyle:"peci",accessory:"kumis",shirt:"#8b5e34",build:"gemuk"})}]},
+  scenes:[
+   ES("wide_shot","rumah_malam","malam","rumah kecil di ujung gang, lampu teras berkedip pelan","Tengah malam, rumah Rani sunyi sekali.","sunyi",{actors:[{id:"rani",expr:"idle",pos:"center"}],action_motion:"idle",ui_overlay:{kind:"banner",text:"TENGAH MALAM"}}),
+   ES("pov_screen","kamar","malam","layar ponsel menyala dan bergetar, panggilan masuk dari nomor tak dikenal","Tiba-tiba ponselnya berdering, nomornya tidak dikenal.","berdering",{props:[{type:"phone",text:"",pos:"center"}],ui_overlay:{kind:"call",text:"Nomor Tak Dikenal",sub:"Panggilan masuk"},sfx:"phone_ring"}),
+   ES("close_up","kamar","malam","Rani menoleh kaget ke arah pintu","Rani menoleh. Ada suara ketukan di pintu.","ketukan",{actors:[{id:"rani",expr:"shocked",pos:"center",action:"look_back_shocked"}],action_motion:"look_back_shocked",sfx:"door_knock"}),
+   ES("medium_shot","ruang_tamu","malam","Rani berjalan pelan melewati ruang tamu yang gelap","Ia melangkah pelan menuju pintu depan.","melangkah",{actors:[{id:"rani",expr:"scared",pos:"center",action:"walk"}],action_motion:"walk",ui_overlay:{kind:"pill",text:"tok tok tok"},sfx:"footstep"}),
+   ES("pov_screen","studio_tv","malam","televisi menyala sendiri dengan layar penuh bintik","Televisi menyala sendiri di saluran tujuh.","saluran",{props:[{type:"tv",text:"SALURAN 7",pos:"center"}],ui_overlay:{kind:"pill",text:"siaran langsung"},sfx:"static_glitch",mood:"tegang"}),
+   ES("medium_shot","ruang_tamu","malam","Pak RT berdiri di ambang pintu sambil tersenyum aneh","Pak RT berdiri di depan pintu sambil tersenyum aneh.","tersenyum",{actors:[{id:"rani",expr:"scared",pos:"left"},{id:"rt",expr:"smirk",pos:"right",action:"point"}],ui_overlay:{kind:"bubble",text:"JANGAN DIANGKAT!"},sfx:"dramatic_hit"}),
+   ES("close_up","ruang_tamu","malam","wajah Rani berubah dari bingung menjadi ketakutan","Pak RT berbisik, jangan angkat telepon itu.","berbisik",{actors:[{id:"rani",expr:"shocked",expr_to:"scared",pos:"center",action:"expression_change"}],action_motion:"expression_change",mood:"tegang"}),
+   ES("pov_screen","kamar","malam","layar ponsel kembali berdering, nama penelepon adalah Rani sendiri","Di layar ponsel tertulis nama Rani sendiri.","sendiri",{props:[{type:"phone",text:"",pos:"center"}],ui_overlay:{kind:"call",text:"RANI",sub:"Memanggil..."},sfx:"phone_ring",mood:"tegang"})
+  ]}},
+ {name:"Aturan Kota Terbalik (2D satire, komedi)",data:{episode:{title:"Aturan Kota Terbalik",logline:"Seisi kota mendadak wajib bicara dan berjalan terbalik.",part:1,channel:"@satirkota",mood:"komedi",visual_preset:"2d-flat-satire",palette:{bg:"#f2d58a",primary:"#2f80ed",secondary:"#e5533d",accent:"#ffd23f",ink:"#1b1b1b"},
+  characters:[{id:"damar",name:"Damar",role:"anak sekolah",look:EL({shirt:"#14b8a6",build:"anak"})},{id:"ibu",name:"Ibu",role:"ibu Damar",look:EL({hairStyle:"jilbab",shirt:"#9ca3af",pants:"#6b7280",build:"gemuk",skin:"#e8b98a"})}]},
+  scenes:[
+   ES("wide_shot","jalan","pagi","Damar berdiri di tengah jalan kampung yang ramai","Pagi ini aturan kota berubah total.","berubah",{actors:[{id:"damar",expr:"shocked",pos:"center"}],ui_overlay:{kind:"banner",text:"ATURAN BARU"},action_motion:"idle"}),
+   ES("medium_shot","ruang_tamu","siang","Damar dan Ibu saling bicara dengan kata terbalik","Semua warga wajib bicara terbalik.","terbalik",{actors:[{id:"damar",expr:"idle",pos:"left"},{id:"ibu",expr:"angry",pos:"right",action:"point"}],ui_overlay:{kind:"bubble",text:"HALO? OLAH!"}}),
+   ES("close_up","ruang_tamu","siang","wajah Ibu memerah karena Damar menjawab terbalik","Ibu marah karena Damar menjawab terbalik.","marah",{actors:[{id:"ibu",expr:"angry",pos:"center"}],sfx:"dramatic_hit"}),
+   ES("pov_screen","ruang_tamu","siang","kertas pengumuman RT tertempel di dinding","Tetangga bingung membaca pengumuman itu.","pengumuman",{props:[{type:"paper",text:"WAJIB TERBALIK",pos:"center"}],ui_overlay:{kind:"pill",text:"pengumuman RT"}}),
+   ES("camera_pan","jalan","sore","Pak RT dan warga berjalan mundur beriringan di jalan","Bahkan jalan pun harus mundur, katanya.","mundur",{actors:[{id:"damar",expr:"smirk",pos:"center",action:"walk"}],action_motion:"walk",sfx:"footstep"}),
+   ES("pov_screen","kamar","sore","ponsel Damar menerima notifikasi grup RT","Grup RT mengirim pesan baru.","pesan",{props:[{type:"phone",text:"",pos:"center"}],ui_overlay:{kind:"notif",text:"Grup RT",sub:"Besok semua jalan mundur"},sfx:"notif_ding"}),
+   ES("medium_shot","kamar","malam","Damar tertawa sampai terguling di kasur","Damar tertawa sampai perutnya sakit.","tertawa",{actors:[{id:"damar",expr:"happy",pos:"center",action:"laugh"}],action_motion:"laugh"}),
+   ES("wide_shot","kota","malam","kota malam hari, warga berjalan mundur di bawah lampu jalan","Besok pagi, entah aturan apa lagi.","entah",{actors:[{id:"damar",expr:"happy",pos:"left"},{id:"ibu",expr:"idle",pos:"right"}],ui_overlay:{kind:"pill",text:"bersambung..."}})
+  ]}},
+ {name:"Paket dari Kampung (2D emosional, hangat)",data:{episode:{title:"Paket dari Kampung",logline:"Dimas menerima paket dari ibunya yang berisi sesuatu yang ia lupakan.",part:1,channel:"@makisah",mood:"sedih",visual_preset:"2d-flat-emotional",palette:{bg:"#4a3328",primary:"#c2410c",secondary:"#8a5a3a",accent:"#fcd34d",ink:"#1f1410"},
+  characters:[{id:"dimas",name:"Dimas",role:"anak rantau",look:EL({shirt:"#dc2626"})},{id:"ibu",name:"Ibu",role:"ibu Dimas",look:EL({hairStyle:"jilbab",shirt:"#ea580c",pants:"#7c2d12",skin:"#e8b98a"})}]},
+  scenes:[
+   ES("wide_shot","rumah_malam","malam","kos kecil di kota besar, satu jendela menyala","Lima tahun Dimas merantau tanpa kabar.","merantau",{actors:[{id:"dimas",expr:"sad",pos:"center"}],mood:"sedih"}),
+   ES("pov_screen","ruang_tamu","malam","sebuah paket kardus tergeletak di depan pintu kos","Malam itu datang sebuah paket dari kampung.","paket",{props:[{type:"box",text:"DIMAS",pos:"center"}],ui_overlay:{kind:"pill",text:"paket dari kampung"},sfx:"door_knock"}),
+   ES("medium_shot","kamar","malam","Dimas membuka paket pelan-pelan, cahaya hangat keluar dari dalamnya","Ia membukanya pelan-pelan, tangannya gemetar.","gemetar",{actors:[{id:"dimas",expr:"focused",pos:"center",action:"open_box"}],props:[{type:"box",text:"DIMAS",pos:"foreground"}],action_motion:"open_box",sfx:"pop"}),
+   ES("pov_screen","kamar","malam","selembar tiket bus lama dengan tulisan tangan Ibu","Di dalamnya ada tiket bus bertuliskan pulang.","pulang",{props:[{type:"ticket",text:"JKT > KLATEN",pos:"center"}],ui_overlay:{kind:"pill",text:"tiket pulang"}}),
+   ES("close_up","kamar","malam","air mata jatuh di pipi Dimas","Dimas menangis tanpa suara.","menangis",{actors:[{id:"dimas",expr:"sad",pos:"center",action:"cry"}],action_motion:"cry",sfx:"sad_chime"}),
+   ES("pov_screen","kamar","malam","surat tulisan tangan Ibu berisi satu kalimat pendek","Selembar surat ikut terselip di dasar kardus.","surat",{props:[{type:"letter",text:"PULANGLAH NAK",pos:"center"}],mood:"hangat"}),
+   ES("wide_shot","terminal","pagi","terminal bus pagi hari, Dimas membawa tas ransel kecil","Esok paginya ia sudah berdiri di terminal.","terminal",{actors:[{id:"dimas",expr:"idle",pos:"center",action:"walk"}],action_motion:"walk",ui_overlay:{kind:"pill",text:"menuju Klaten"},mood:"hangat"}),
+   ES("medium_shot","ruang_tamu","sore","Ibu dan Dimas berpelukan di ruang tamu rumah lama","Ibu memeluknya tanpa berkata apa pun.","memeluknya",{actors:[{id:"ibu",expr:"happy",pos:"left"},{id:"dimas",expr:"happy",pos:"right",action:"hold"}],mood:"hangat"})
+  ]}}
+];
